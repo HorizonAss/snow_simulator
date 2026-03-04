@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Snow Simulator - Black and White Pixel Art Style">
+  <title>下雪模拟器 — Snow Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="control-panel">
+    <h1 class="panel-title">* 下雪模拟器</h1>
+    <p class="panel-sub">Snow Simulator v1.0</p>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">T</span>
+        <span class="param-label">温度</span>
+        <span class="param-value" id="temperatureValue">-5°C</span>
+      </div>
+      <input type="range" id="temperature" min="-25" max="2" step="1" value="-5">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">H</span>
+        <span class="param-label">湿度</span>
+        <span class="param-value" id="humidityValue">75%</span>
+      </div>
+      <input type="range" id="humidity" min="30" max="100" step="1" value="75">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">P</span>
+        <span class="param-label">气压</span>
+        <span class="param-value" id="pressureValue">1013hPa</span>
+      </div>
+      <input type="range" id="pressure" min="950" max="1050" step="1" value="1013">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">W</span>
+        <span class="param-label">风速</span>
+        <span class="param-value" id="windSpeedValue">3m/s</span>
+      </div>
+      <input type="range" id="windSpeed" min="0" max="15" step="0.5" value="3">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">D</span>
+        <span class="param-label">风向</span>
+        <span class="param-value" id="windDirectionValue">270°</span>
+      </div>
+      <input type="range" id="windDirection" min="0" max="360" step="5" value="270">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">S</span>
+        <span class="param-label">降雪强度</span>
+        <span class="param-value" id="snowfallRateValue">5级</span>
+      </div>
+      <input type="range" id="snowfallRate" min="1" max="10" step="1" value="5">
+    </div>
+
+    <div class="param-group">
+      <div class="param-row">
+        <span class="param-icon">G</span>
+        <span class="param-label">地面温度</span>
+        <span class="param-value" id="groundTempValue">-2°C</span>
+      </div>
+      <input type="range" id="groundTemp" min="-10" max="10" step="0.5" value="-2">
+    </div>
+
+    <div class="param-group">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:#ccc;">
+        <input type="checkbox" id="showWind"> Wind Viz
+      </label>
+    </div>
+
+    <div class="section-label">时段</div>
+    <div class="tod-group">
+      <button class="tod-btn" data-tod="morning">早晨</button>
+      <button class="tod-btn" data-tod="noon">正午</button>
+      <button class="tod-btn" data-tod="dusk">黄昏</button>
+      <button class="tod-btn active" data-tod="night">夜晚</button>
+    </div>
+
+    <div class="section-label">操作</div>
+    <button class="action-btn" id="regenTerrain">重新生成地形</button>
+
+    <div class="keyboard-hints">
+      <div><kbd>H</kbd> 显示/隐藏面板</div>
+      <div><kbd>R</kbd> 评分报告</div>
+      <div><kbd>G</kbd> 重新生成地形</div>
+      <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> 切换时段</div>
+      <div><kbd>Space</kbd> 暂停/继续</div>
+    </div>
+  </div>
+
+  <canvas id="snowCanvas"></canvas>
+  <div id="pauseIndicator" class="pause-overlay">PAUSED</div>
+
+  <script src="js/config.js"></script>
+  <script src="js/noise.js"></script>
+  <script src="js/terrain.js"></script>
+  <script src="js/wind.js"></script>
+  <script src="js/sky.js"></script>
+  <script src="js/snowflake.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

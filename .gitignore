@@ -1,0 +1,10 @@
+# Python venv
+bin/
+lib/
+include/
+pyvenv.cfg
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
